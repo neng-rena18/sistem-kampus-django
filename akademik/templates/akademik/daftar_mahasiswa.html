@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ judul_halaman }}</title>
+</head>
+<body>
+    <h1>{{ judul_halaman }}</h1>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>NIM</th>
+                <th>Nama Lengkap</th>
+                <th>Program Studi</th>
+                <th>Angkatan</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for mhs in data_mahasiswa %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ mhs.nim }}</td>
+                <td>{{ mhs.nama }}</td>
+                <td>{{ mhs.program_studi }}</td>
+                <td>{{ mhs.angkatan }}</td>
+                <td>
+                    {% if mhs.status_aktif %}
+                        Aktif
+                    {% else %}
+                        Tidak Aktif
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">
+                    Belum ada data mahasiswa di database.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
