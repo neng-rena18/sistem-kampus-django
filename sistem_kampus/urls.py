@@ -16,11 +16,14 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path
-from akademik.views import daftar_mahasiswa
+from django.urls import path, include
+from akademik import views
 
 urlpatterns = [
+    path('', views.daftar_mahasiswa, name='home'),
     path('admin/', admin.site.urls),
-    path('mahasiswa/', daftar_mahasiswa, name='daftar_mahasiswa'),
+    path('mahasiswa/', include('akademik.urls')),
+    path('', include('accounts.urls')),
 ]
+
 
